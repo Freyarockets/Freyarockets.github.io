@@ -16,6 +16,30 @@ const FreyaEngine = {
         this.loadProgress();
         this.injectInterface();
         this.setupHooks();
+        this.injectGameLink();
+    },
+
+    injectGameLink: function() {
+        const existingGameLink = document.getElementById('playGameLink');
+        if (!existingGameLink || document.getElementById('ww2DogfightsLink')) return;
+
+        const gameLink = document.createElement('a');
+        gameLink.id = 'ww2DogfightsLink';
+        gameLink.href = 'https://freyarockets.itch.io/ww2-dogfights';
+        gameLink.target = '_blank';
+        gameLink.rel = 'noopener noreferrer';
+        gameLink.className = 'cool-game-btn';
+        gameLink.textContent = 'WW2 Dogfights';
+        gameLink.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                gtag('event', 'played_browser_game', {
+                    event_category: 'engagement',
+                    event_label: 'WW2 Dogfights'
+                });
+            }
+        });
+
+        existingGameLink.insertAdjacentElement('afterend', gameLink);
     },
 
     // --- BLOCKCHAIN SIMULATION ---
