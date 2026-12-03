@@ -17,6 +17,7 @@ const FreyaEngine = {
         this.injectInterface();
         this.setupHooks();
         this.injectGameLink();
+        this.injectContraGameLink();
     },
 
     injectGameLink: function() {
@@ -40,6 +41,30 @@ const FreyaEngine = {
         });
 
         existingGameLink.insertAdjacentElement('afterend', gameLink);
+    },
+
+    injectContraGameLink: function() {
+        const existingGameLink = document.getElementById('playGameLink');
+        if (!existingGameLink || document.getElementById('contraGameLink')) return;
+
+        const gameLink = document.createElement('a');
+        gameLink.id = 'contraGameLink';
+        gameLink.href = 'https://freyarockets.itch.io/contra-pc-game';
+        gameLink.target = '_blank';
+        gameLink.rel = 'noopener noreferrer';
+        gameLink.className = 'cool-game-btn';
+        gameLink.textContent = 'Play this game on your mobile now! 🎮 #Arcade #Game #Pcgame';
+        gameLink.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                gtag('event', 'played_browser_game', {
+                    event_category: 'engagement',
+                    event_label: 'Contra PC Game'
+                });
+            }
+        });
+
+        const dogfightsLink = document.getElementById('ww2DogfightsLink');
+        (dogfightsLink || existingGameLink).insertAdjacentElement('afterend', gameLink);
     },
 
     // --- BLOCKCHAIN SIMULATION ---
