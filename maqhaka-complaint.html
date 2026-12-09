@@ -1,78 +1,40 @@
 <!doctype html>
 <html lang="st">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Foromo ea ho tlaleha bothata sechabeng sa Maqhaka.">
-  <meta name="theme-color" content="#163b35">
-  <title>TLaleha bothata | Sechaba sa Maqhaka</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Foromo ea lekunutu ea ho tlaleha bothata sechabeng sa Maqhaka."><meta name="theme-color" content="#163b35">
+  <title>Romela tletlebo | Sechaba sa Maqhaka</title>
   <style>
-    :root{color-scheme:light;--green:#163b35;--green2:#245d4d;--gold:#e7b85c;--paper:#f5f3ed;--ink:#1d2925;--muted:#5e6b65;--line:#d8e0da;--white:#fff}
-    *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e9efe9,#f7f5ef 45%,#efe8d8);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-    .top{background:var(--green);color:white;padding:18px 20px}.top-inner,.wrap{width:min(920px,calc(100% - 32px));margin:auto}.top-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;letter-spacing:.04em}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
-    main{padding:42px 0 58px}.intro{max-width:740px;margin:0 auto 24px;text-align:center}.eyebrow{color:var(--green2);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.5rem 0 1rem;color:var(--green)}.intro p{color:var(--muted);margin:.5rem auto}
-    .panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 50px #193b3015}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.field{display:flex;flex-direction:column;gap:7px}.wide{grid-column:1/-1}label,.label{font-weight:700;color:#263a32}input,select,textarea{width:100%;border:1px solid #bdcbc2;border-radius:9px;padding:12px 13px;background:#fff;color:var(--ink);font:inherit}input:focus,select:focus,textarea:focus{outline:3px solid #2b806b30;border-color:var(--green2)}textarea{min-height:150px;resize:vertical}.help{font-size:.88rem;color:var(--muted);margin:0}.required{color:#a5362b}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.button{border:0;border-radius:9px;padding:12px 19px;background:var(--green);color:white;font:inherit;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center}.button:hover{background:var(--green2)}.button.secondary{background:#edf1ed;color:var(--green);border:1px solid var(--line)}.button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.privacy{margin-top:22px;border-left:4px solid var(--gold);background:#fff8e9;padding:12px 15px;border-radius:4px;color:#4f493b;font-size:.9rem}.preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.preview img{width:100px;height:85px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.status{margin-top:16px;color:#9b2f24;font-weight:650}.foot{text-align:center;color:var(--muted);font-size:.88rem;margin-top:22px}
-    @media(max-width:620px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top-inner{align-items:flex-start;flex-direction:column}.actions .button{width:100%}}
+    :root{color-scheme:light;--green:#163b35;--green2:#245d4d;--gold:#e7b85c;--ink:#1d2925;--muted:#5e6b65;--line:#d8e0da}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e9efe9,#f7f5ef 45%,#efe8d8);color:var(--ink);font:16px/1.6 system-ui,sans-serif;min-height:100vh}.top{background:var(--green);color:white;padding:18px 20px}.top-inner,.wrap{width:min(920px,calc(100% - 32px));margin:auto}.top-inner{display:flex;justify-content:space-between;gap:16px}.top a{color:white;text-decoration:none}.brand{font-weight:800;letter-spacing:.04em}main{padding:42px 0 58px}.intro{max-width:740px;margin:0 auto 24px;text-align:center}.eyebrow{color:var(--green2);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.5rem 0 1rem;color:var(--green)}.intro p,.help,.foot{color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 50px #193b3015}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.field{display:flex;flex-direction:column;gap:7px}.wide{grid-column:1/-1}label{font-weight:700;color:#263a32}input,select,textarea{width:100%;border:1px solid #bdcbc2;border-radius:9px;padding:12px 13px;background:#fff;color:var(--ink);font:inherit}input:focus,select:focus,textarea:focus{outline:3px solid #2b806b30;border-color:var(--green2)}textarea{min-height:150px;resize:vertical}.help{font-size:.88rem;margin:0}.required,.status{color:#9b2f24}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.button{border:0;border-radius:9px;padding:12px 19px;background:var(--green);color:white;font:inherit;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center}.button:hover{background:var(--green2)}.button.secondary{background:#edf1ed;color:var(--green);border:1px solid var(--line)}.button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.privacy{margin-top:22px;border-left:4px solid var(--gold);background:#fff8e9;padding:12px 15px;border-radius:4px;color:#4f493b;font-size:.9rem}.preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.preview img{width:86px;height:76px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.foot{text-align:center;font-size:.88rem;margin-top:22px}@media(max-width:620px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top-inner{flex-direction:column}.actions .button{width:100%}}
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="maqhaka-supabase-config.js"></script>
 </head>
 <body>
   <header class="top"><div class="top-inner"><a class="brand" href="index.html">SECHABA SA MAQHAKA</a><a href="index.html">Leqephe la lapeng</a></div></header>
   <main class="wrap">
-    <div class="intro">
-      <div class="eyebrow">Rea u mamela · Re sebetsa hammoho</div>
-      <h1>Romela tletlebo kapa tlaleho</h1>
-      <p>Sebelisa foromo ena ho hlalosa bothata bo amang sechaba sa Maqhaka. Ka kopo fana ka lintlha tse hlakileng; u ka eketsa linepe ho thusa ho bontša bothata.</p>
-    </div>
-    <form class="panel" id="complaintForm" action="admin.html" method="post" enctype="multipart/form-data">
+    <div class="intro"><div class="eyebrow">Rea u mamela · Re sebetsa hammoho</div><h1>Romela tletlebo kapa tlaleho</h1><p>Sebelisa foromo ena ho hlalosa bothata bo amang sechaba sa Maqhaka. Tletlebo le linepe li bolokoa ka lekunutu; ke balaoli ba lumelletsoeng feela ba ka li bonang.</p></div>
+    <form class="panel" id="complaintForm">
       <div class="grid">
         <div class="field"><label for="name">Lebitso <span class="help">(ha ho hlokahale)</span></label><input id="name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Lebitso la hao"></div>
-        <div class="field"><label for="contact">Nomoro ea mohala kapa imeile <span class="help">(ha ho hlokahale)</span></label><input id="contact" name="contact" type="text" maxlength="120" autocomplete="email" placeholder="Mokhoa oa ho ikopanya le uena"></div>
-        <div class="field"><label for="area">Sebaka sa bothata <span class="required" aria-hidden="true">*</span></label><input id="area" name="area" type="text" maxlength="160" required placeholder="Mohlala: haufi le sekolo kapa tsela e itseng"></div>
-        <div class="field"><label for="category">Mofuta oa bothata <span class="required" aria-hidden="true">*</span></label><select id="category" name="category" required><option value="">Khetha mofuta</option><option>Metsi</option><option>Litsela kapa marokho</option><option>Mabone</option><option>Litšila le bohloeki</option><option>Tšireletso</option><option>Litšebeletso tsa sechaba</option><option>Tse ling</option></select></div>
-        <div class="field wide"><label for="details">Hlalosa tletlebo ea hao <span class="required" aria-hidden="true">*</span></label><textarea id="details" name="details" minlength="10" maxlength="3000" required placeholder="Bothata ke bofe? Bo qalile neng? Bo ama batho joang? Ka kopo u se ke ua ngola lintlha tsa lekunutu tseo ho sa hlokahaleng hore re li tsebe."></textarea><p class="help">Bonyane litlhaku tse 10. U ka ngola ka Sesotho.</p></div>
-        <div class="field wide"><label for="photos">Kenya linepe <span class="help">(ha ho hlokahale; JPG, PNG kapa WebP; boholo bo ka holimo ke 3)</span></label><input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="help">Khetha linepe tse bontšang bothata feela. Se ke oa kenya litšoantšo tsa batho kapa litokomane tse nang le lintlha tsa lekunutu ntle le tumello.</p><div class="preview" id="preview" aria-live="polite"></div></div>
+        <div class="field"><label for="contact">Nomoro ea mohala kapa imeile <span class="help">(ha ho hlokahale)</span></label><input id="contact" name="contact" type="text" maxlength="120" placeholder="Mokhoa oa ho ikopanya le uena"></div>
+        <div class="field"><label for="area">Sebaka sa bothata <span class="required">*</span></label><input id="area" name="area" type="text" maxlength="160" required placeholder="Mohlala: haufi le sekolo kapa tsela e itseng"></div>
+        <div class="field"><label for="category">Mofuta oa bothata <span class="required">*</span></label><select id="category" name="category" required><option value="">Khetha mofuta</option><option>Metsi</option><option>Litsela kapa marokho</option><option>Mabone</option><option>Litšila le bohloeki</option><option>Tšireletso</option><option>Litšebeletso tsa sechaba</option><option>Tse ling</option></select></div>
+        <div class="field wide"><label for="details">Hlalosa tletlebo ea hao <span class="required">*</span></label><textarea id="details" name="details" minlength="10" maxlength="3000" required placeholder="Bothata ke bofe? Bo qalile neng? Bo ama batho joang? Qoba ho fana ka lintlha tsa lekunutu tse sa hlokahaleng."></textarea><p class="help">Bonyane litlhaku tse 10. U ka ngola ka Sesotho.</p></div>
+        <div class="field wide"><label for="photos">Kenya linepe <span class="help">(ha ho hlokahale; JPG, PNG kapa WebP; linepe tse fihlang ho 100)</span></label><input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="help">Setšoantšo ka seng se ka ba boholo ba 5 MB; boholo ba linepe tsohle hammoho ke 50 MB.</p><div class="preview" id="preview" aria-live="polite"></div></div>
       </div>
-      <div class="privacy"><strong>Temoso ea bohlokoa:</strong> Leqephe lena ke mohlala o sebetsang ka har'a sesebelisoa sena feela. Tletlebo le linepe li fetisetsoa ho <code>admin.html</code> ka nakoana sebakeng sa polokelo sa browser ena; ha li romeloe ho seva kapa ho molaoli, ebile molaoli e mong a ke ke a li bona. Se ke oa kenya lintlha tse kotsi kapa tsa lekunutu. Ho amohela litletlebo ka sebele ho hlokahala seva e sireletsehileng le tumello ea molaoli.</div>
+      <div class="privacy"><strong>Lekunutu:</strong> Litletlebo le linepe li romelloa polokelong ea poraefete. Balaoli ba nang le ak'haonte e lumelletsoeng feela ba ka li bona. Se ke oa kenya lintlha tsa motho e mong ntle le tumello ea hae. Ho boloka data ho qala ka mor'a hore motsamaisi a lokise backend ea Supabase.</div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <div class="actions"><button class="button" type="submit">Romela tletlebo ho admin</button><button class="button secondary" type="reset">Hlakola foromo</button><a class="button secondary" href="admin.html">Bula admin</a></div>
+      <div class="actions"><button class="button" id="submitButton" type="submit">Romela tletlebo</button><button class="button secondary" type="reset">Hlakola foromo</button></div>
     </form>
     <p class="foot">Ha ho le kotsi e potlakileng, ikopanye le litšebeletso tsa tšohanyetso kapa moemeli oa sechaba ka kotloloho.</p>
   </main>
   <script>
-    const form=document.getElementById('complaintForm');
-    const photoInput=document.getElementById('photos');
-    const preview=document.getElementById('preview');
-    const statusBox=document.getElementById('status');
-    const MAX_FILES=3, MAX_FILE_SIZE=5*1024*1024, MAX_TOTAL_SIZE=3*1024*1024;
-
-    photoInput.addEventListener('change',()=>{
-      preview.replaceChildren(); statusBox.textContent='';
-      const files=Array.from(photoInput.files||[]);
-      if(files.length>MAX_FILES){photoInput.value='';statusBox.textContent='Ka kopo khetha linepe tse sa feteng 3.';return;}
-      for(const file of files){
-        if(!file.type.startsWith('image/')){photoInput.value='';preview.replaceChildren();statusBox.textContent='Faele e khethiloeng ha se setšoantšo.';return;}
-        if(file.size>MAX_FILE_SIZE){photoInput.value='';preview.replaceChildren();statusBox.textContent='Setšoantšo se seng se feta 5 MB. Khetha setšoantšo se senyenyane.';return;}
-        const img=document.createElement('img');img.alt='Ponelopele ea setšoantšo: '+file.name;img.src=URL.createObjectURL(file);img.onload=()=>URL.revokeObjectURL(img.src);preview.append(img);
-      }
-    });
-
-    form.addEventListener('submit',async(event)=>{
-      event.preventDefault(); statusBox.textContent='';
-      if(!form.reportValidity()) return;
-      const files=Array.from(photoInput.files||[]);
-      if(files.length>MAX_FILES){statusBox.textContent='Ka kopo khetha linepe tse sa feteng 3.';return;}
-      if(files.some(file=>file.size>MAX_FILE_SIZE)){statusBox.textContent='Setšoantšo ka seng se lokela ho ba ka tlase ho 5 MB.';return;}
-      try{
-        const photos=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{
-          const reader=new FileReader();reader.onload=()=>resolve({name:file.name,type:file.type,data:reader.result});reader.onerror=()=>reject(new Error('Setšoantšo ha sea khona ho baloa.'));reader.readAsDataURL(file);
-        })));
-        const total=photos.reduce((sum,photo)=>sum+photo.data.length,0);
-        if(total>MAX_TOTAL_SIZE) throw new Error('Linepe li kholo haholo ka kakaretso. Fokotsa boholo kapa palo ea linepe.');
-        const complaint={name:form.elements.name.value.trim(),contact:form.elements.contact.value.trim(),area:form.elements.area.value.trim(),category:form.elements.category.value,details:form.elements.details.value.trim(),submittedAt:new Date().toLocaleString('st-LS'),photos};
-        sessionStorage.setItem('maqhakaComplaintDraft',JSON.stringify(complaint));
-        window.location.href='admin.html';
-      }catch(error){statusBox.textContent=error.message||'Ho bile le bothata. Leka hape.';}
-    });
+    const form=document.getElementById('complaintForm'), photoInput=document.getElementById('photos'), preview=document.getElementById('preview'), statusBox=document.getElementById('status'), submitButton=document.getElementById('submitButton');
+    const MAX_FILES=100, MAX_FILE_SIZE=5*1024*1024, MAX_TOTAL_SIZE=50*1024*1024;
+    function configReady(){return window.MAQHAKA_SUPABASE_URL?.startsWith('https://')&&!window.MAQHAKA_SUPABASE_URL.includes('YOUR_PROJECT_ID')&&window.MAQHAKA_SUPABASE_ANON_KEY&&!window.MAQHAKA_SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');}
+    photoInput.addEventListener('change',()=>{preview.replaceChildren();statusBox.textContent='';const files=Array.from(photoInput.files||[]);if(files.length>MAX_FILES){photoInput.value='';statusBox.textContent='Linepe li se ke tsa feta 100.';return;}let total=0;for(const file of files){total+=file.size;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>MAX_FILE_SIZE){photoInput.value='';preview.replaceChildren();statusBox.textContent='Sebelisa JPG, PNG kapa WebP, e seng kholo ho feta 5 MB ka setšoantšo.';return;}const image=document.createElement('img');image.alt='Ponelopele: '+file.name;image.src=URL.createObjectURL(file);image.onload=()=>URL.revokeObjectURL(image.src);preview.append(image);}if(total>MAX_TOTAL_SIZE){photoInput.value='';preview.replaceChildren();statusBox.textContent='Linepe tsohle hammoho li se ke tsa feta 50 MB.';}});
+    form.addEventListener('submit',async event=>{event.preventDefault();statusBox.textContent='';if(!form.reportValidity())return;if(!configReady()||!window.supabase?.createClient){statusBox.textContent='Foromo ha e so lokisoe. Motsamaisi o lokela ho kenya litlhophiso tsa backend.';return;}const files=Array.from(photoInput.files||[]);if(files.length>MAX_FILES||files.some(file=>!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>MAX_FILE_SIZE)||files.reduce((sum,file)=>sum+file.size,0)>MAX_TOTAL_SIZE){statusBox.textContent='Ka kopo hlahloba palo le boholo ba linepe.';return;}submitButton.disabled=true;submitButton.textContent='E romeloa…';try{const payload=new FormData(form);for(const file of files)payload.append('photos',file,file.name);const client=window.supabase.createClient(window.MAQHAKA_SUPABASE_URL,window.MAQHAKA_SUPABASE_ANON_KEY);const {data,error}=await client.functions.invoke('submit-complaint',{body:payload});if(error)throw error;if(!data?.id)throw new Error(data?.error||'Tletlebo ha ea bolokoa.');form.reset();preview.replaceChildren();statusBox.style.color='#245d4d';statusBox.textContent='Tletlebo e bolokiloe ka lekunutu. Nomoro ea referense: '+data.id;}catch(error){console.error(error);statusBox.style.color='#9b2f24';statusBox.textContent=error?.context?.json?.error||error.message||'Ho hlolehile ho romela. Leka hape hamorao.';}finally{submitButton.disabled=false;submitButton.textContent='Romela tletlebo';}});
     form.addEventListener('reset',()=>{preview.replaceChildren();statusBox.textContent='';});
   </script>
 </body>

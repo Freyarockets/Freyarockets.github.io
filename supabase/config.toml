@@ -1,0 +1,4 @@
+project_id = "maqhaka-community"
+
+[functions.submit-complaint]
+verify_jwt = true
