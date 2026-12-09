@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="st">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ponelopele ea tletlebo ea sechaba sa Maqhaka.">
+  <meta name="theme-color" content="#163b35">
+  <title>Litletlebo | Sechaba sa Maqhaka</title>
+  <style>
+    :root{color-scheme:light;--green:#163b35;--green2:#245d4d;--gold:#e7b85c;--paper:#f5f3ed;--ink:#1d2925;--muted:#5e6b65;--line:#d8e0da;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e9efe9,#f7f5ef 45%,#efe8d8);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}.top{background:var(--green);color:#fff;padding:18px 20px}.top-inner,.wrap{width:min(920px,calc(100% - 32px));margin:auto}.top-inner{display:flex;justify-content:space-between;gap:16px}.top a{color:#fff;text-decoration:none;font-weight:750}.top a:hover{text-decoration:underline}main{padding:42px 0}.eyebrow{color:var(--green2);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{color:var(--green);font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.45rem 0 1rem}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 50px #193b3015}.notice{border-left:4px solid var(--gold);background:#fff8e9;padding:12px 15px;border-radius:4px;color:#4f493b}.entry{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fbfcfa}.entry h2{color:var(--green);margin-top:0}.entry p{white-space:pre-wrap;overflow-wrap:anywhere}.meta{color:var(--muted);font-size:.9rem}.photos{display:flex;flex-wrap:wrap;gap:10px}.photos img{max-width:min(100%,260px);max-height:240px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#f4f4f4}.button{display:inline-flex;margin-top:18px;padding:12px 18px;border-radius:9px;background:var(--green);color:white;text-decoration:none;font-weight:750}.button:hover{background:var(--green2)}.button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.status{color:var(--muted)}code{overflow-wrap:anywhere}@media(max-width:600px){.top-inner{flex-direction:column}.button{width:100%;justify-content:center}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top-inner"><a href="index.html">SECHABA SA MAQHAKA</a><a href="maqhaka-complaint.html">Khutlela foromong</a></div></header>
+  <main class="wrap">
+    <div class="eyebrow">Ofisi ea sechaba · Maqhaka</div>
+    <h1>Ponelopele ea tletlebo</h1>
+    <section class="panel" aria-live="polite">
+      <p class="notice"><strong>Tlhokomeliso:</strong> Ena ke pontšo feela. Leqephe lena ha le sirelelitsoe ka password ebile ha le romele litaba ho molaoli. Tletlebo e bolokiloe ka nakoana ho session storage ea browser ena feela, 'me e ka bonoa ke motho ea sebelisang sesebelisoa sena. Se ke oa sebelisa leqephe lena bakeng sa litletlebo tsa 'nete tse nang le lintlha tsa lekunutu.</p>
+      <div id="complaint" class="status">Ha ho tletlebo e rometsoeng ho tsoa foromong ena nakong ena ea browser.</div>
+      <a class="button" href="maqhaka-complaint.html">Bula foromo ea tletlebo</a>
+    </section>
+  </main>
+  <script>
+    const root=document.getElementById('complaint');
+    function addText(parent,tag,label,value){const row=document.createElement(tag);const strong=document.createElement('strong');strong.textContent=label+': ';row.append(strong,document.createTextNode(value||'Ha ea fanoa'));parent.append(row);}
+    try{
+      const raw=sessionStorage.getItem('maqhakaComplaintDraft');
+      if(raw){
+        const data=JSON.parse(raw);root.className='entry';root.replaceChildren();
+        const title=document.createElement('h2');title.textContent='Tletlebo e rometsoeng ho tsoa foromong ena';root.append(title);
+        addText(root,'p','Nako',data.submittedAt);addText(root,'p','Sebaka',data.area);addText(root,'p','Mofuta',data.category);addText(root,'p','Tlhaloso',data.details);addText(root,'p','Lebitso',data.name);addText(root,'p','Mokhoa oa ho ikopanya',data.contact);
+        const photos=Array.isArray(data.photos)?data.photos:[];
+        if(photos.length){const heading=document.createElement('h3');heading.textContent='Linepe';root.append(heading);const gallery=document.createElement('div');gallery.className='photos';for(const photo of photos){if(typeof photo.data==='string'&&photo.data.startsWith('data:image/')){const img=document.createElement('img');img.src=photo.data;img.alt='Setšoantšo se kentsoeng: '+(photo.name||'setšoantšo');gallery.append(img);}}root.append(gallery);}
+      }
+    }catch(error){root.textContent='Ha hoa khoneha ho bala tletlebo ena. E ka be e felisitsoe ke browser.';}
+  </script>
+</body>
+</html>
