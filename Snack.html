@@ -1,470 +1,69 @@
 <!doctype html>
-<!--Quite a few clients strip your Doctype out, and some even apply their own. Many clients do honor your doctype and it can make things much easier if you can validate constantly against a Doctype.-->
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Freyasnack</title>
-
-<!-- Google Analytics gtag tracking -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XR31TKHP5S"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XR31TKHP5S');
-  gtag('event', 'page_view', {
-    'page_title': 'Freyasnack',
-    'page_location': window.location.href
-  });
-</script>
-
-<!-- Please use an inliner tool to convert all CSS to inline as inpage or external CSS is removed by email clients -->
-<!-- important in CSS is used to prevent the styles of currently inline CSS from overriding the ones mentioned in media queries when corresponding screen sizes are encountered -->
-
-<style type="text/css">
-body {
-	margin: 0;
-}
-body, table, td, p, a, li, blockquote {
-	-webkit-text-size-adjust: none!important;
-	font-family: sans-serif;
-	font-style: normal;
-	font-weight: 400;
-}
-button {
-	width: 90%;
-}
-
-@media screen and (max-width:600px) {
-/*styling for objects with screen size less than 600px; */
-body, table, td, p, a, li, blockquote {
-	-webkit-text-size-adjust: none!important;
-	font-family: sans-serif;
-}
-table {
-	/* All tables are 100% width */
-	width: 100%;
-}
-.footer {
-	/* Footer has 2 columns each of 48% width */
-	height: auto !important;
-	max-width: 48% !important;
-	width: 48% !important;
-}
-table.responsiveImage {
-	/* Container for images in catalog */
-	height: auto !important;
-	max-width: 30% !important;
-	width: 30% !important;
-}
-table.responsiveContent {
-	/* Content that accompanies the content in the catalog */
-	height: auto !important;
-	max-width: 66% !important;
-	width: 66% !important;
-}
-.top {
-	/* Each Columnar table in the header */
-	height: auto !important;
-	max-width: 48% !important;
-	width: 48% !important;
-}
-.catalog {
-	margin-left: 0%!important;
-}
-}
-
-@media screen and (max-width:480px) {
-/*styling for objects with screen size less than 480px; */
-body, table, td, p, a, li, blockquote {
-	-webkit-text-size-adjust: none!important;
-	font-family: sans-serif;
-}
-table {
-	/* All tables are 100% width */
-	width: 100% !important;
-	border-style: none !important;
-}
-.footer {
-	/* Each footer column in this case should occupy 96% width  and 4% is allowed for email client padding*/
-	height: auto !important;
-	max-width: 96% !important;
-	width: 96% !important;
-}
-.table.responsiveImage {
-	/* Container for each image now specifying full width */
-	height: auto !important;
-	max-width: 96% !important;
-	width: 96% !important;
-}
-.table.responsiveContent {
-	/* Content in catalog  occupying full width of cell */
-	height: auto !important;
-	max-width: 96% !important;
-	width: 96% !important;
-}
-.top {
-	/* Header columns occupying full width */
-	height: auto !important;
-	max-width: 100% !important;
-	width: 100% !important;
-}
-.catalog {
-	margin-left: 0%!important;
-}
-button {
-	width: 90%!important;
-}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Freya Food snack recipes, packaging, and ordering information.">
+  <title>Freya Food | Snacks &amp; Coffee</title>
+  <style>
+    :root { color-scheme: light; --ink: #38342f; --muted: #625e58; --accent: #79513b; --paper: #fffaf3; --card: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+    header, main, footer { width: min(100% - 2rem, 920px); margin-inline: auto; }
+    header { padding: 2rem 0 1rem; text-align: center; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin-bottom: .35rem; }
+    h2 { color: var(--accent); margin-top: 0; }
+    .intro { color: var(--muted); }
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; padding: 1rem 0 2rem; }
+    article, .info { background: var(--card); border: 1px solid #e8dfd3; border-radius: 12px; padding: 1.25rem; }
+    article h2 { margin-bottom: .5rem; }
+    .price { color: var(--accent); font-weight: 700; }
+    .info { margin-bottom: 1rem; }
+    footer { padding: 1rem 0 2rem; color: var(--muted); font-size: .9rem; }
+    a { color: #563a2b; }
+  </style>
 </head>
-<body yahoo="yahoo">
-<table width="100%"  cellspacing="0" cellpadding="0">
-  <tbody>
-    <tr>
-      <td><table width="600"  align="center" cellpadding="0" cellspacing="0">
-          <!-- Main Wrapper Table with initial width set to 60opx -->
-          <tbody>
-            <tr>
-              <td><table bgcolor="#d0cfcf" class="top" width="48%"  align="left" cellpadding="0" cellspacing="0" style="padding:10px 10px 10px 10px;">
-                  <!-- First header column with Logo -->
-                  <tbody>
-                    <tr>
-                      <td style="font-size: 12px; color:#929292; text-align:center; font-family: sans-serif;">FREYA FOOD</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <table bgcolor="#d0cfcf" class="top" width="48%"  align="left" cellpadding="0" cellspacing="0" style="padding:10px 10px 10px 10px; text-align:right">
-                  <!-- Second header column with ISSUE|DATE -->
-                  <tbody>
-                    <tr>
-                      <td style="font-size: 12px; color:#929292; text-align:center; font-family: sans-serif;"> |  FREYA FOOD</td>
-                    </tr>
-                  </tbody>
-                </table></td>
-            </tr>
-            <tr> 
-              <!-- HTML Spacer row -->
-              <td style="font-size: 0; line-height: 0;" height="20"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="20">&nbsp;</td>
-                  </tr>
-                </table></td>
-            </tr>
-            <tr> 
-              <!-- HTML IMAGE SPACER -->
-              <td style="font-size: 0; line-height: 0;" height="20"><table align="left"  cellpadding="0" cellspacing="0" >
-                  <tr>
-                    <td ><img src="576x250.jpg"  alt="" height="" width="100%" class=""></td>
-                  </tr>
-                </table></td>
-            </tr>
-            <tr> 
-              <!-- HTML Spacer row -->
-              <td style="font-size: 0; line-height: 0;" height="20"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="20">&nbsp;</td>
-                  </tr>
-                </table></td>
-            </tr>
-            <tr> 
-              <!-- Introduction area -->
-              <td><table width="96%"  align="left" cellpadding="0" cellspacing="0">
-                  <tr> 
-                    <!-- row container for TITLE/EMAIL THEME -->
-                    <td align="center" style="font-size: 32px; font-weight: 300; line-height: 2.5em; color: #929292; font-family: sans-serif;">TRY SELLING THIS</td>
-                  </tr>
-                  <tr> 
-                    <!-- row container for Tagline -->
-                    <td align="center" style="font-size: 16px; font-weight:300; color: #929292; font-family: sans-serif;">ROASTED CORN AND CRISPS! </td>
-                  </tr>
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="20"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                        <tr> 
-                          <!-- HTML Spacer row -->
-                          <td style="font-size: 0; line-height: 0;" height="20">&nbsp;</td>
-                        </tr>
-                      </table></td>
-                  </tr>
-                  <tr> 
-                    <!-- Row container for Intro/ Description -->
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: 100; color: #929292; line-height: 1.8; text-align:justify; padding:10px 20px 0px 20px; font-family: sans-serif;">
-                    INGREDIENTS LARGE BAG CORN AND LARGE BAG OF CRISPS.(REALLY LARGE ABOUT 5KG EACH)
-                    USING A LARGE FRYING PAN ROAST CORN UNTIL GRILLED ON BOTH SIDES.
-                    ADD A LARGE BAG OF CRISPS ON BOTH SIDES. MIX THROUGHOULY UNTIL EVENLY COATED ON CORN.
-                    CREATE A PACKAGE WITH THE TEMPLATE. PRINT TEMPLATE ON PRINTER AND PACKAGE THE CORN AND CRISPS MIXTURE.
-                    SELL IN PACKETS OF 1000,IN ETHEREUM FOR 0.001 ETH EACH.DEPOSIT THE PROCEEDS TO OUR ADDRESS.
-                      
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="20"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                        <tr> 
-                          <!-- HTML Spacer row -->
-                          <td style="font-size: 0; line-height: 0;" height="20">&nbsp;</td>
-                        </tr>
-                      </table></td>
-                  </tr>
-                  <tr>
-                    <!-- Chocolate Brownies Section -->
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: bold; color: #929292; padding:10px 20px 10px 20px; font-family: sans-serif;">CHOCOLATE BROWNIES</td>
-                  </tr>
-                  <tr>
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: 100; color: #929292; line-height: 1.8; text-align:justify; padding:10px 20px 10px 20px; font-family: sans-serif;">
-                    Decadent fudgy chocolate brownies made with premium cocoa. RECIPE: Mix 200g butter with 200g dark chocolate, combine with 3 eggs and 150g sugar, fold in 100g flour and bake at 180°C for 25 minutes. Cut into squares and package in our custom cardboard boxes for professional presentation. Sell individually wrapped brownies at premium prices.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="10"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                        <tr> 
-                          <td style="font-size: 0; line-height: 0;" height="10">&nbsp;</td>
-                        </tr>
-                      </table></td>
-                  </tr>
-                  <tr>
-                    <!-- Waffles Section -->
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: bold; color: #929292; padding:10px 20px 10px 20px; font-family: sans-serif;">CRISPY WAFFLES</td>
-                  </tr>
-                  <tr>
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: 100; color: #929292; line-height: 1.8; text-align:justify; padding:10px 20px 10px 20px; font-family: sans-serif;">
-                    Golden crispy waffles with a fluffy interior. RECIPE: Combine 2 cups flour, 2 tablespoons sugar, 2 teaspoons baking powder, and 1/2 teaspoon salt. Mix in 2 eggs, 1.75 cups milk, and 4 tablespoons melted butter. Cook in waffle iron until golden. Package fresh waffles in wax paper compartments in our cardboard boxes with syrup packets included for convenience.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="10"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                        <tr> 
-                          <td style="font-size: 0; line-height: 0;" height="10">&nbsp;</td>
-                        </tr>
-                      </table></td>
-                  </tr>
-                  <tr>
-                    <!-- Muffins Section -->
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: bold; color: #929292; padding:10px 20px 10px 20px; font-family: sans-serif;">FRESH MUFFINS</td>
-                  </tr>
-                  <tr>
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: 100; color: #929292; line-height: 1.8; text-align:justify; padding:10px 20px 10px 20px; font-family: sans-serif;">
-                    Moist and delicious muffins in multiple flavors. RECIPE: Beat 2 eggs with 150g sugar, fold in 250g flour, 2 teaspoons baking powder, 150ml milk, and 100ml oil. Add blueberries or chocolate chips as desired. Bake at 190°C for 20 minutes. Pack individually in cupcake liners within custom cardboard display boxes. Perfect for breakfast or snacking.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="10"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                        <tr> 
-                          <td style="font-size: 0; line-height: 0;" height="10">&nbsp;</td>
-                        </tr>
-                      </table></td>
-                  </tr>
-                  <tr>
-                    <!-- Coffee Section -->
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: bold; color: #929292; padding:10px 20px 10px 20px; font-family: sans-serif;">PREMIUM COFFEE</td>
-                  </tr>
-                  <tr>
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: 100; color: #929292; line-height: 1.8; text-align:justify; padding:10px 20px 10px 20px; font-family: sans-serif;">
-                    Freshly brewed premium coffee blends from around the world. PREPARATION: Grind coffee beans fresh and brew using 1:16 coffee-to-water ratio at 195-205°C for optimal extraction. Package in thermos-friendly cardboard sleeves with heat-resistant inner lining. Include flavor profile cards and brewing instructions in each box. Sell hot and ready-to-drink in recyclable cardboard cups with lids.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="10"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                        <tr> 
-                          <td style="font-size: 0; line-height: 0;" height="10">&nbsp;</td>
-                        </tr>
-                      </table></td>
-                  </tr>
-                  <tr>
-                    <!-- Fried Chicken Section -->
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: bold; color: #929292; padding:10px 20px 10px 20px; font-family: sans-serif;">CRISPY FRIED CHICKEN</td>
-                  </tr>
-                  <tr>
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: 100; color: #929292; line-height: 1.8; text-align:justify; padding:10px 20px 10px 20px; font-family: sans-serif;">
-                    Succulent fried chicken with our secret spice blend. RECIPE: Marinate chicken pieces in buttermilk for 4 hours. Mix 250g flour with paprika, garlic powder, cayenne, salt and pepper. Coat chicken and fry in 170°C oil for 12-15 minutes until golden. Drain on paper towels. Package hot in oil-resistant cardboard boxes lined with absorbent paper. Include seasoning packets for customer preference.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="10"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                        <tr> 
-                          <td style="font-size: 0; line-height: 0;" height="10">&nbsp;</td>
-                        </tr>
-                      </table></td>
-                  </tr>
-                  <tr>
-                    <!-- Fries Section -->
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: bold; color: #929292; padding:10px 20px 10px 20px; font-family: sans-serif;">GOLDEN FRIED FRIES</td>
-                  </tr>
-                  <tr>
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: 100; color: #929292; line-height: 1.8; text-align:justify; padding:10px 20px 10px 20px; font-family: sans-serif;">
-                    Crispy golden fries made from premium potatoes. RECIPE: Cut potatoes into uniform 8mm sticks, soak in cold water for 30 minutes, pat dry. Double fry: first at 160°C for 5 minutes, then at 190°C for 2-3 minutes until golden and crispy. Season with sea salt immediately. Package in grease-resistant cardboard containers with dipping sauce compartments for ketchup, mayo, or vinegar. Serve hot for best quality.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="10"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                        <tr> 
-                          <td style="font-size: 0; line-height: 0;" height="10">&nbsp;</td>
-                        </tr>
-                      </table></td>
-                  </tr>
-                  <tr>
-                    <!-- Cardboard Packaging Section -->
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: bold; color: #929292; padding:10px 20px 10px 20px; font-family: sans-serif;">CUSTOM CARDBOARD PACKAGING</td>
-                  </tr>
-                  <tr>
-                    <td align="left" style="font-size: 14px; font-style: normal; font-weight: 100; color: #929292; line-height: 1.8; text-align:justify; padding:10px 20px 10px 20px; font-family: sans-serif;">
-                    Professional cardboard boxes designed specifically for Freya Food products. FEATURES: Recycled kraft cardboard with eco-friendly printing, food-grade coating for moisture protection, die-cut compartments for individual product placement, clear display windows for product visibility, branded labels with product information and ingredients, reusable design for customer convenience. DIMENSIONS: Standard 25x15x10cm boxes hold 4-6 servings. Heat-resistant inner liners included. Bulk order discounts available. Customization available with logo, nutritional information, and batch codes. Deposit proceeds to our Ethereum address.
-                    </td>
-                  </tr>
-                </table></td>
-            </tr>
-            <tr> 
-              <!-- HTML Spacer row -->
-              <td style="font-size: 0; line-height: 0;" height="10"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="20">&nbsp;</td>
-                  </tr>
-                </table></td>
-            </tr>
-            <tr>
-              <td><table cellpadding="0" cellspacing="0" align="center" width="84%" style="margin-left:12.5%" class="catalog">
-                  <!-- Table for catalog -->
-                  <tr>
-                    <td ><table class ="responsive-table" width="48%"  cellspacing="0" cellpadding="0" align="left" style="margin: 10px 0px 10px 0px;">
-                        <!-- Table container for each image and description in catalog -->
-                        <tbody>
-                          <tr>
-                            <td><table class="table.responsiveImage" width="66%"  cellspacing="0" cellpadding="0" align="left">
-                                <!-- Table container for image -->
-                                <tbody>
-                                  <tr>
-                                    <td align="center" style="padding:10px 3px 10px 3px;"><img src="120x120.jpg" alt="OS " style="width: 120px;"></td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                              <table class="table.responsiveContent" width="66%"  cellspacing="0" cellpadding="0" align="left">
-                                <!-- Table container for content -->
-                                <tbody>
-                                  <tr>
-                                    <td><p style="font-size: 14px; font-style: normal; font-weight: normal; color: #929292;  padding: 5px 0px 0px 10px;line-height: 1.5em; font-family: sans-serif;">SELECTION OF PREMIUM SNACKS
-                                     An innovative snack. </p>
-                                      <a href="Freyarockets.github.io" style="text-decoration:none">
-                                      <p style="background-color:#AAAAAA; text-align:center; padding: 10px 10px 10px 10px; margin: 10px 10px 10px 10px;color: #FFFFFF;   font-family: sans-serif; ">Freya Delights</p>
-                                      </a></td>
-                                  </tr>
-                                </tbody>
-                              </table></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                      <table class ="responsive-table" width="48%"  cellspacing="0" cellpadding="0" align="left" style="margin: 10px 0px 10px 0px;">
-                        <!-- Table container for each image and description in catalog -->
-                        <tbody>
-                          <tr>
-                            <td><table class="table.responsiveImage" width="66%"  cellspacing="0" cellpadding="0" align="left">
-                                <!-- Table container for image -->
-                                <tbody>
-                                  <tr>
-                                    <td align="center" style="padding:10px 3px 10px 3px;"><img src="120x120.jpg" alt="Stardust OS" style="width: 120px;"></td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                              <table class="table.responsiveContent" width="66%"  cellspacing="0" cellpadding="0" align="left">
-                                <!-- Table container for content -->
-                                <tbody>
-                                  <tr>
-                                    <td><p style="font-size: 14px; font-style: normal; font-weight: normal; color: #929292;  padding: 5px 0px 0px 10px;line-height: 1.5em; font-family: sans-serif;">
-                                    	Deposit proceeds sales to our ethereum address on the main site.
-                                    </p>
-                                      <a href="Freyarockets.github.io" style="text-decoration:none">
-                                      <p style="background-color:#AAAAAA; text-align:center; padding: 10px 10px 10px 10px; margin: 10px 10px 10px 10px;color: #FFFFFF;   font-family: sans-serif; ">Sell with Us</p>
-                                      </a></td>
-                                  </tr>
-                                </tbody>
-                              </table></td>
-                          </tr>
-                        </tbody>
-                      </table></td>
-                  </tr>
-                  <tr>
-                    <td><table class ="responsive-table" width="48%"  cellspacing="0" cellpadding="0" align="left" style="margin: 10px 0px 10px 0px;">
-                        <!-- Table container for each image and description in catalog -->
-                        <tbody>
-                          <tr>
-                            <td><table class="table.responsiveImage" width="66%"  cellspacing="0" cellpadding="0" align="left">
-                                <!-- Table container for image -->
-                                <tbody>
-                                  <tr>
-                                    <td align="center" style="padding:10px 3px 10px 3px;"><img src="120x120.jpg" alt="corn starch" style="width: 120px;"></td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                              <table class="table.responsiveContent" width="66%"  cellspacing="0" cellpadding="0" align="left">
-                                <!-- Table container for content -->
-                                <tbody>
-                                  <tr>
-                                    <td><p style="font-size: 14px; font-style: normal; font-weight: normal; color: #929292;  padding: 5px 0px 0px 10px;line-height: 1.5em; font-family: sans-serif;">INGREDIENTS AND RECIPES INCLUDED
-                                      <a href="Freyarockets.github.io" style="text-decoration:none">
-                                      <p style="background-color:#AAAAAA; text-align:center; padding: 10px 10px 10px 10px; margin: 10px 10px 10px 10px;color: #FFFFFF;   font-family: sans-serif;">Sell Quality</p>
-                                      </a></td>
-                                  </tr>
-                                </tbody>
-                              </table></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                      <table class ="responsive-table" width="48%"  cellspacing="0" cellpadding="0" align="left" style="margin: 10px 0px 10px 0px;">
-                        <!-- Table container for each image and description in catalog -->
-                        <tbody>
-                          <tr>
-                            <td><table class="table.responsiveImage" width="66%"  cellspacing="0" cellpadding="0" align="left">
-                                <!-- Table container for image -->
-                                <tbody>
-                                  <tr>
-                                    <td align="center" style="padding:10px 3px 10px 3px;"><img src="120x120.jpg" alt="corn starch" style="width: 120px;"></td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                              <table class="table.responsiveContent" width="66%"  cellspacing="0" cellpadding="0" align="left">
-                                <!-- Table container for content -->
-                                <tbody>
-                                  <tr>
-                                    <td><p style="font-size: 14px; font-style: normal; font-weight: normal; color: #929292;  padding: 5px 0px 0px 10px;line-height: 1.5em; font-family: sans-serif;">SEND PROCEEDS IN ETHEREUM
-                                      <a href="Freyarockets.github.io" style="text-decoration:none">
-                                      <p style="background-color:#AAAAAA; text-align:center; padding: 10px 10px 10px 10px; margin: 10px 10px 10px 10px;color: #FFFFFF;   font-family: sans-serif;">Deposit Now</p>
-                                      </a></td>
-                                  </tr>
-                                </tbody>
-                              </table></td>
-                          </tr>
-                        </tbody>
-                      </table></td>
-                  </tr>
-                </table></td>
-            </tr>
-            <tr> 
-              <!-- HTML spacer row -->
-              <td style="font-size: 0; line-height: 0;" height="20"><table width="96%" align="left"  cellpadding="0" cellspacing="0">
-                  <tr>
-                    <td style="font-size: 0; line-height: 0;" height="20">&nbsp;</td>
-                  </tr>
-                </table></td>
-            </tr>
-            <tr bgcolor="#d0cfcf">
-              <td><table class="footer" width="48%"  align="left" cellpadding="0" cellspacing="0">
-                  <!-- First column of footer content -->
-                  <tr>
-                    <td><p align="center"  style="font-size: 22px; font-weight:300; line-height: 2.5em; color: #929292; font-family: sans-serif;">Freyarockets</p>
-                      <p align="center" style="font-size: 12px; color:#929292; text-align:center; font-family: sans-serif;">Help us grow!</p></td>
-                  </tr>
-                </table>
-                <table class="footer" width="48%"  align="left" cellpadding="0" cellspacing="0">
-                  <!-- Second column of footer content -->
-                  <tr>
-                    <td><p style="font-size: 14px; font-style: normal; font-weight:normal; color: #ffffff; line-height: 1.8; text-align:justify;padding-top:10px; margin-left:20px; margin-right:20px; font-family: sans-serif;">Quality snacks and fast service for resellers. Join our network today.</p>
-                      <p align="right" style="font-family: sans-serif;"> <a style="color:#929292; text-decoration:none; padding-left:20px; font-size:14px;" href="Freyarockets.github.io">Home</a> <a style="color:#929292; text-decoration:none; padding-left:20px; font-size:14px;" href="Freyarockets.github.io">Contact</a> </p>
-                  </tr>
-                </table></td>
-            </tr>
-          </tbody>
-        </table></td>
-    </tr>
-  </tbody>
-</table>
+<body>
+  <header>
+    <p><strong>FREYA FOOD</strong></p>
+    <h1>Fresh snacks, made with care</h1>
+    <p class="intro">Simple recipes, clear portions, and convenient packaging. Prices below are example starting prices per serving in ETH; confirm the final price and network before ordering.</p>
+  </header>
+  <main>
+    <section class="menu" aria-label="Snack menu and recipes">
+      <article>
+        <h2>Golden waffles</h2>
+        <p>Whisk 2 cups flour, 2 tablespoons sugar, 2 teaspoons baking powder, and a pinch of salt. Beat in 2 eggs, 1¾ cups milk, and 4 tablespoons melted butter until just combined. Cook portions in a preheated waffle iron until golden and crisp. Serve fresh, with syrup on the side.</p>
+        <p><strong>Packaging:</strong> Use a clean food-grade clamshell or paperboard box; keep toppings separate. <span class="price">Example: 0.00030 ETH per waffle serving.</span></p>
+      </article>
+      <article>
+        <h2>Crispy potato chips</h2>
+        <p>Thinly slice 2 potatoes, rinse off excess starch, and dry thoroughly. Fry in small batches in hot oil until crisp and lightly golden, or arrange in a single layer and bake at 200°C (400°F), turning once, until crisp. Drain and season while warm.</p>
+        <p><strong>Packaging:</strong> Cool completely, then seal in a food-safe moisture-resistant pouch so the chips stay crisp. <span class="price">Example: 0.00015 ETH per snack bag.</span></p>
+      </article>
+      <article>
+        <h2>Soft doughnuts</h2>
+        <p>Mix 3 cups flour, 2¼ teaspoons instant yeast, ¼ cup sugar, and a pinch of salt. Add ¾ cup warm milk, 1 egg, and 3 tablespoons softened butter; knead until smooth. Cover and let rise until doubled, shape into rings, and proof for about 30 minutes. Fry in small batches at about 175°C (350°F) until cooked through and golden, turning once. Drain and glaze after cooling slightly.</p>
+        <p><strong>Packaging:</strong> Let glaze set and place in a clean bakery box or food-grade paper bag. <span class="price">Example: 0.00020 ETH per doughnut.</span></p>
+      </article>
+      <article>
+        <h2>Crispy fried chicken</h2>
+        <p>Season chicken pieces and marinate in buttermilk in the refrigerator. Coat in flour seasoned with paprika, garlic powder, salt, and pepper. Fry in small batches until deeply golden and the thickest part reaches 74°C (165°F) on a food thermometer. Drain on a rack.</p>
+        <p><strong>Packaging:</strong> Use a clean, vented, food-safe hot-food container to limit steam buildup; keep cold sauces separate and deliver promptly. <span class="price">Example: 0.00150 ETH per chicken portion.</span></p>
+      </article>
+      <article>
+        <h2>Fresh coffee</h2>
+        <p>Grind coffee fresh and use roughly 15 g coffee for every 240 ml water. Pour water just off the boil over the grounds in a filter, let it brew, then serve. Offer milk and sugar separately so customers can choose.</p>
+        <p><strong>Packaging:</strong> Serve in a hot-drink-rated cup with a secure lid and sleeve. <span class="price">Example: 0.00025 ETH per cup.</span></p>
+      </article>
+    </section>
+    <section class="info" aria-labelledby="ordering">
+      <h2 id="ordering">Packaging, ordering &amp; payment</h2>
+      <p>Prepare food with clean hands, utensils, and food-contact packaging. Keep raw chicken separate from ready-to-eat foods, refrigerate perishable ingredients, and follow local food-safety, allergen-labeling, and food-business requirements. List ingredients and relevant allergens on each package. Prices are illustrative—not a live quote—and should be reviewed against portion size, ingredient and packaging costs, local pricing, and Ethereum network fees.</p>
+      <p>To order, contact Freya Food through the site’s verified contact channel to confirm availability, serving size, pickup or delivery, total price, and payment network. The repository content available for this page does not specify an Ethereum address, so no address or payment link is published here. Verify the recipient address independently before sending ETH; do not send payment to an unverified address. Payment confirms an order only after it is received on the agreed network.</p>
+    </section>
+  </main>
+  <footer><p>Freya Food · Please ask about ingredients and allergens before ordering.</p></footer>
 </body>
 </html>
