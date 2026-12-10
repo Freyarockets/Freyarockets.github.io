@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add Freya token liquidity on Uniswap.">
+  <meta name="theme-color" content="#07111f">
+  <title>Freya Token Liquidity</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XR31TKHP5S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XR31TKHP5S'); // GA4 sends a page_view on page load.
+  </script>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #07111f; color: #edf6ff; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 70% 0, #1c5c8b70, transparent 50%), #07111f; }
+    main { width: min(100%, 560px); padding: 32px; border: 1px solid #a0c6e729; border-radius: 20px; background: #101d2e; box-shadow: 0 18px 55px #0005; }
+    h1 { margin-top: 0; }
+    p { color: #a9bbce; line-height: 1.6; }
+    a.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 10px; background: linear-gradient(120deg, #63e4ef, #6ba8ff); color: #04121a; font-weight: 750; text-decoration: none; }
+    a.button:focus-visible { outline: 3px solid #ffd28a; outline-offset: 3px; }
+    .notice { margin-top: 20px; padding: 14px; border: 1px solid #ffd28a66; border-radius: 10px; color: #ffd28a; font-size: .9rem; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Freya Token Liquidity</h1>
+    <p>Continue to Uniswap to review the Freya token pool and choose the assets and amounts you want to provide. Review the network, token contract, price range, fees, and transaction details in your wallet before confirming.</p>
+    <a class="button"
+       href="https://app.uniswap.org/positions/create?currencyA=NATIVE&amp;currencyB=0xE3240d094fe549E365033688c9DeBe645bA44db6&amp;chain=mainnet"
+       target="_blank" rel="noopener noreferrer"
+       onclick="gtag('event', 'token_liquidated', {token_name: 'FREYA', action: 'uniswap_liquidity_outbound_click', event_status: 'outbound_click'});">
+      Offer liquidity on Uniswap ↗
+    </a>
+    <p class="notice">This button only opens Uniswap and records an outbound-click event. It does not add liquidity or verify a completed transaction. Confirm the token contract and all transaction details on Uniswap before proceeding.</p>
+    <p>Freya token contract: <code>0xE3240d094fe549E365033688c9DeBe645bA44db6</code></p>
+  </main>
+</body>
+</html>
