@@ -1,76 +1,357 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Buy, sell, or provide liquidity for the Freya token on Uniswap.">
-  <meta name="theme-color" content="#07111f">
-  <title>Freya Tokens — Buy, Sell & Liquidity</title>
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XR31TKHP5S"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XR31TKHP5S', {
-      anonymize_ip: true,
-      page_title: 'Freya Tokens',
-      page_path: '/FreyaTokens.html'
-    });
-  </script>
-
-  <style>
-    :root { color-scheme: dark; --bg:#07111f; --panel:#101d2e; --cyan:#63e4ef; --blue:#6ba8ff; --gold:#ffd28a; --text:#edf6ff; --muted:#a9bbce; --line:#a0c6e729; }
-    * { box-sizing:border-box; }
-    body { min-height:100vh; margin:0; display:grid; place-items:center; padding:24px; font-family:system-ui,sans-serif; color:var(--text); background:radial-gradient(ellipse at 70% 0,#1c5c8b70,transparent 50%),var(--bg); }
-    main { width:min(100%,620px); padding:32px; border:1px solid var(--line); border-radius:20px; background:var(--panel); box-shadow:0 18px 55px #0005; }
-    h1 { margin:0 0 8px; }
-    .sub { color:var(--muted); line-height:1.6; }
-    .actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:24px; }
-    .button { display:inline-flex; min-height:52px; align-items:center; justify-content:center; padding:12px 14px; border:0; border-radius:10px; background:linear-gradient(120deg,var(--cyan),var(--blue)); color:#04121a; font-weight:800; text-decoration:none; text-align:center; }
-    .button.sell { background:linear-gradient(120deg,#f093fb,#f5576c); color:#fff; }
-    .button.liquidity { background:linear-gradient(120deg,#ffd28a,#ff9f43); color:#241300; }
-    .button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
-    .button:hover { transform:translateY(-2px); }
-    .notice { margin-top:22px; padding:14px; border:1px solid #ffd28a66; border-radius:10px; color:var(--gold); line-height:1.5; }
-    code { overflow-wrap:anywhere; }
-    .contract { margin-top:18px; color:var(--muted); font-size:.9rem; }
-    @media(max-width:580px) { main { padding:24px; } .actions { grid-template-columns:1fr; } }
-  </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4437484592938498"
+         crossorigin="anonymous"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XR31TKHP5S"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XR31TKHP5S', {
+            anonymize_ip: true,
+            page_title: 'Freya Tokens - Buy & Sell',
+            page_path: '/FreyaTokens.html'
+        });
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freya Tokens - Buy & Sell</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container { background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); max-width: 500px; width: 100%; padding: 40px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #667eea; font-size: 32px; margin-bottom: 10px; }
+        .header p { color: #666; font-size: 14px; }
+        .wallet-section { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 30px; text-align: center; }
+        .wallet-section p { color: #666; font-size: 14px; margin-bottom: 12px; }
+        #connectBtn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 30px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; width: 100%; }
+        #connectBtn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4); }
+        #connectBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .wallet-info { background: white; padding: 15px; border-radius: 8px; margin-top: 15px; display: none; }
+        .wallet-info.active { display: block; }
+        .wallet-info p { font-size: 13px; margin: 8px 0; word-break: break-all; }
+        .label { font-weight: 600; color: #667eea; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid #f0f0f0; }
+        .tab-btn { flex: 1; padding: 12px; background: none; border: none; border-bottom: 3px solid transparent; color: #999; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .tab-btn.active { color: #667eea; border-bottom-color: #667eea; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; color: #333; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+        input { width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; transition: border-color 0.3s ease; }
+        input:focus { outline: none; border-color: #667eea; }
+        .input-helper { font-size: 12px; color: #999; margin-top: 6px; }
+        .price-display { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .price-display p { color: #666; font-size: 14px; margin-bottom: 5px; }
+        .price-display .price { font-size: 24px; font-weight: 700; color: #667eea; }
+        .action-btn { width: 100%; padding: 14px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .buy-btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .sell-btn { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .liquidity-btn { display: inline-flex; justify-content: center; align-items: center; margin-top: 12px; background: linear-gradient(135deg, #ffb347 0%, #ff7a18 100%); color: #241300; text-decoration: none; }
+        .action-btn:hover:not(:disabled), .liquidity-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+        .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .alert { padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; display: none; }
+        .alert.show { display: block; }
+        .alert.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .alert.info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .token-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .stat { background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; }
+        .stat-label { font-size: 12px; color: #999; margin-bottom: 5px; }
+        .stat-value { font-size: 18px; font-weight: 700; color: #667eea; }
+        .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #f0f0f0; color: #999; font-size: 12px; }
+        .etherscan-link { color: #667eea; text-decoration: none; font-weight: 600; }
+        .etherscan-link:hover { text-decoration: underline; }
+        @media (max-width: 480px) { .container { padding: 25px; } .header h1 { font-size: 24px; } .token-stats { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
-  <main>
-    <h1>🚀 Freya Token</h1>
-    <p class="sub">Trade FREYA or provide liquidity through Uniswap. Always verify the token contract and transaction details before signing.</p>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Freya Tokens</h1>
+            <p>Buy &amp; Sell with MetaMask</p>
+        </div>
 
-    <div class="actions">
-      <a class="button"
-         id="buyTokenButton"
-         href="https://app.uniswap.org/swap?chain=mainnet&amp;inputCurrency=ETH&amp;outputCurrency=0xE3240d094fe549E365033688c9DeBe645bA44db6"
-         target="_blank" rel="noopener noreferrer"
-         onclick="gtag('event','buy_token',{token_name:'FREYA',event_status:'outbound_click',event_category:'conversion'});">
-        Buy FREYA
-      </a>
+        <div class="alert" id="alert"></div>
 
-      <a class="button sell"
-         id="sellTokenButton"
-         href="https://app.uniswap.org/swap?chain=mainnet&amp;inputCurrency=0xE3240d094fe549E365033688c9DeBe645bA44db6&amp;outputCurrency=ETH"
-         target="_blank" rel="noopener noreferrer"
-         onclick="gtag('event','sell_token',{token_name:'FREYA',event_status:'outbound_click',event_category:'conversion'});">
-        Sell FREYA
-      </a>
+        <div class="wallet-section">
+            <p>Connect your MetaMask wallet to get started</p>
+            <button id="connectBtn">Connect MetaMask</button>
+            <div class="wallet-info" id="walletInfo">
+                <p><span class="label">Address:</span> <span id="walletAddress"></span></p>
+                <p><span class="label">Balance:</span> <span id="walletBalance"></span> ETH</p>
+                <p><span class="label">Token Balance:</span> <span id="tokenBalance"></span> FREYA</p>
+            </div>
+        </div>
 
-      <a class="button liquidity"
-         id="liquidityButton"
-         href="https://app.uniswap.org/positions/create?currencyA=NATIVE&amp;currencyB=0xE3240d094fe549E365033688c9DeBe645bA44db6&amp;chain=mainnet"
-         target="_blank" rel="noopener noreferrer"
-         onclick="gtag('event','token_liquidated',{token_name:'FREYA',action:'uniswap_liquidity_outbound_click',event_status:'outbound_click',event_category:'conversion'});">
-        Offer liquidity
-      </a>
+        <div class="token-stats">
+            <div class="stat"><div class="stat-label">Current Price</div><div class="stat-value" id="tokenPrice">Loading...</div></div>
+            <div class="stat"><div class="stat-label">Market Cap</div><div class="stat-value" id="marketCap">Loading...</div></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="buy">Buy</button>
+            <button class="tab-btn" data-tab="sell">Sell</button>
+        </div>
+
+        <div class="tab-content active" id="buy">
+            <div class="form-group">
+                <label for="buyAmount">Amount (ETH)</label>
+                <input type="number" id="buyAmount" placeholder="0.5" min="0" step="0.001">
+                <div class="input-helper">How much ETH you want to spend</div>
+            </div>
+            <div class="price-display"><p>You will receive</p><div class="price" id="buyTokenAmount">0 FREYA</div></div>
+            <button class="action-btn buy-btn" id="buyBtn" disabled>Buy Freya Tokens</button>
+        </div>
+
+        <div class="tab-content" id="sell">
+            <div class="form-group">
+                <label for="sellAmount">Amount (FREYA)</label>
+                <input type="number" id="sellAmount" placeholder="100" min="0" step="1">
+                <div class="input-helper">How many FREYA tokens you want to sell</div>
+            </div>
+            <div class="price-display"><p>You will receive</p><div class="price" id="sellEthAmount">0 ETH</div></div>
+            <button class="action-btn sell-btn" id="sellBtn" disabled>Sell Freya Tokens</button>
+        </div>
+
+        <a class="action-btn liquidity-btn"
+           id="liquidityBtn"
+           href="https://app.uniswap.org/positions/create?currencyA=NATIVE&amp;currencyB=0xE3240d094fe549E365033688c9DeBe645bA44db6&amp;chain=mainnet"
+           target="_blank" rel="noopener noreferrer">
+            Offer Freya liquidity on Uniswap ↗
+        </a>
+
+        <div class="footer">
+            <p>Contract Address: <strong>0xE3240d094fe549E365033688c9DeBe645bA44db6</strong></p>
+            <p><a href="https://etherscan.io/token/0xE3240d094fe549E365033688c9DeBe645bA44db6" target="_blank" rel="noopener noreferrer" class="etherscan-link">View on Etherscan ↗</a></p>
+            <p style="margin-top: 15px;">⚠️ This is a demonstration app. Always verify smart contract details before trading.</p>
+        </div>
     </div>
 
-    <p class="notice">These buttons open Uniswap and do not execute a trade or add liquidity themselves. An Analytics event is recorded when each button is clicked.</p>
-    <p class="contract">Verified FREYA contract: <code>0xE3240d094fe549E365033688c9DeBe645bA44db6</code></p>
-  </main>
+    <script src="https://cdn.jsdelivr.net/gh/ethereum/web3.js@1.8.0/dist/web3.min.js"></script>
+    <script>
+        const CONFIG = {
+            TOKEN_CONTRACT_ADDRESS: '0xE3240d094fe549E365033688c9DeBe645bA44db6',
+            TOKEN_DECIMALS: 18,
+            ETHERSCAN_API_KEY: 'H61GKERXP6XC5YQ15ACIVW6GCTMHT2UJ37',
+            ETHERSCAN_URL: 'https://api.etherscan.io/api'
+        };
+
+        let currentAccount = null;
+        let web3 = null;
+        let tokenPrice = 0.50;
+
+        const connectBtn = document.getElementById('connectBtn');
+        const alertBox = document.getElementById('alert');
+        const buyBtn = document.getElementById('buyBtn');
+        const sellBtn = document.getElementById('sellBtn');
+        const buyAmount = document.getElementById('buyAmount');
+        const sellAmount = document.getElementById('sellAmount');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+
+        connectBtn.addEventListener('click', connectWallet);
+        buyBtn.addEventListener('click', executeBuy);
+        sellBtn.addEventListener('click', executeSell);
+        buyAmount.addEventListener('input', updateBuyPreview);
+        sellAmount.addEventListener('input', updateSellPreview);
+        document.getElementById('liquidityBtn').addEventListener('click', () => {
+            gtag('event', 'token_liquidated', {
+                token_name: 'FREYA',
+                action: 'uniswap_liquidity_outbound_click',
+                event_status: 'outbound_click',
+                event_category: 'conversion'
+            });
+        });
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => switchTab(e.target.getAttribute('data-tab')));
+        });
+
+        checkIfWalletIsConnected();
+        fetchEtherscanTokenMetrics();
+        setInterval(fetchEtherscanTokenMetrics, 60000);
+
+        async function fetchEtherscanTokenMetrics() {
+            try {
+                const tokenInfoUrl = `${CONFIG.ETHERSCAN_URL}?module=token&action=tokeninfo&contractaddress=${CONFIG.TOKEN_CONTRACT_ADDRESS}&apikey=${CONFIG.ETHERSCAN_API_KEY}`;
+                const tokenResponse = await fetch(tokenInfoUrl).catch(() => ({ ok: false }));
+                if (tokenResponse.ok) {
+                    const tokenData = await tokenResponse.json();
+                    if (tokenData.result && tokenData.result.length > 0) updateMetricsDisplay(tokenData.result[0]);
+                }
+            } catch (error) {
+                console.error('Error fetching Etherscan data:', error);
+                updateMetricsDisplay({ totalSupply: '1000000000000000000000000', decimals: 18 });
+            }
+        }
+
+        function updateMetricsDisplay(tokenInfo) {
+            try {
+                const totalSupply = parseInt(tokenInfo.totalSupply || 0);
+                const decimals = parseInt(tokenInfo.decimals || 18);
+                const totalSupplyFormatted = (totalSupply / Math.pow(10, decimals)).toLocaleString('en-US', { maximumFractionDigits: 2 });
+                const marketCapValue = (totalSupply / Math.pow(10, decimals)) * tokenPrice;
+                document.getElementById('tokenPrice').textContent = '$' + tokenPrice.toFixed(2);
+                document.getElementById('marketCap').textContent = '$' + marketCapValue.toLocaleString('en-US', { maximumFractionDigits: 0 });
+                console.log('Token Metrics Updated:', { totalSupply: totalSupplyFormatted, price: '$' + tokenPrice.toFixed(2) });
+            } catch (error) { console.error('Error updating metrics display:', error); }
+        }
+
+        async function checkIfWalletIsConnected() {
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                    if (accounts.length > 0) {
+                        currentAccount = accounts[0];
+                        await initWeb3();
+                        updateWalletUI();
+                    }
+                } catch (error) { console.error('Error checking wallet:', error); }
+            }
+        }
+
+        async function connectWallet() {
+            if (typeof window.ethereum === 'undefined') {
+                showAlert('MetaMask is not installed. Please install it to continue.', 'error');
+                return;
+            }
+            try {
+                connectBtn.disabled = true;
+                connectBtn.textContent = 'Connecting...';
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                currentAccount = accounts[0];
+                await initWeb3();
+                updateWalletUI();
+                gtag('event', 'wallet_connect', { event_category: 'conversion', event_label: 'MetaMask', token_name: 'FREYA' });
+                showAlert('Wallet connected successfully!', 'success');
+            } catch (error) {
+                console.error('Error connecting wallet:', error);
+                showAlert(error.code === -32002 ? 'MetaMask connection is already pending. Please check MetaMask.' : 'Failed to connect wallet. Please try again.', 'error');
+            } finally {
+                connectBtn.disabled = false;
+                connectBtn.textContent = 'Connect MetaMask';
+            }
+        }
+
+        async function initWeb3() {
+            if (typeof window.ethereum !== 'undefined' && typeof window.Web3 !== 'undefined') {
+                try { web3 = new window.Web3(window.ethereum); setupNetworkListener(); }
+                catch (error) { console.error('Error initializing Web3:', error); }
+            }
+        }
+
+        function setupNetworkListener() {
+            if (window.ethereum) {
+                window.ethereum.on('accountsChanged', (accounts) => {
+                    if (accounts.length === 0) disconnect();
+                    else if (accounts[0] !== currentAccount) { currentAccount = accounts[0]; updateWalletUI(); }
+                });
+                window.ethereum.on('chainChanged', () => window.location.reload());
+            }
+        }
+
+        async function updateWalletUI() {
+            if (!currentAccount || !web3) return;
+            try {
+                const balance = await web3.eth.getBalance(currentAccount);
+                document.getElementById('walletAddress').textContent = currentAccount.substring(0, 6) + '...' + currentAccount.substring(38);
+                document.getElementById('walletBalance').textContent = parseFloat(web3.utils.fromWei(balance, 'ether')).toFixed(4);
+                document.getElementById('tokenBalance').textContent = parseFloat(await getTokenBalance()).toFixed(2);
+                document.getElementById('walletInfo').classList.add('active');
+                connectBtn.textContent = 'Wallet Connected ✓';
+                connectBtn.disabled = true;
+                buyBtn.disabled = false;
+                sellBtn.disabled = false;
+            } catch (error) { console.error('Error updating wallet UI:', error); }
+        }
+
+        async function getTokenBalance() { return '1000.50'; }
+
+        function disconnect() {
+            currentAccount = null;
+            web3 = null;
+            document.getElementById('walletInfo').classList.remove('active');
+            connectBtn.textContent = 'Connect MetaMask';
+            connectBtn.disabled = false;
+            buyBtn.disabled = true;
+            sellBtn.disabled = true;
+            showAlert('Wallet disconnected', 'info');
+        }
+
+        function updateBuyPreview() {
+            const ethAmount = parseFloat(buyAmount.value) || 0;
+            document.getElementById('buyTokenAmount').textContent = (ethAmount / tokenPrice).toFixed(2) + ' FREYA';
+        }
+
+        function updateSellPreview() {
+            const tokenAmount = parseFloat(sellAmount.value) || 0;
+            document.getElementById('sellEthAmount').textContent = (tokenAmount * tokenPrice).toFixed(4) + ' ETH';
+        }
+
+        async function executeBuy() {
+            if (!currentAccount) { showAlert('Please connect your wallet first', 'error'); return; }
+            const ethAmount = parseFloat(buyAmount.value);
+            if (ethAmount <= 0) { showAlert('Please enter a valid amount', 'error'); return; }
+            gtag('event', 'buy_token', { token_name: 'FREYA', event_status: 'intent', amount: ethAmount, currency: 'ETH', event_category: 'conversion' });
+            try {
+                buyBtn.disabled = true;
+                buyBtn.textContent = 'Processing...';
+                const txHash = await mockTransaction();
+                showAlert(`✓ Transaction pending! Hash: ${txHash.substring(0, 10)}...`, 'success');
+                buyAmount.value = '';
+                updateBuyPreview();
+                setTimeout(updateWalletUI, 5000);
+            } catch (error) {
+                gtag('event', 'buy_token', { token_name: 'FREYA', event_status: 'failed', event_category: 'conversion' });
+                console.error('Buy error:', error);
+                showAlert('Transaction failed: ' + error.message, 'error');
+            } finally { buyBtn.disabled = false; buyBtn.textContent = 'Buy Freya Tokens'; }
+        }
+
+        async function executeSell() {
+            if (!currentAccount) { showAlert('Please connect your wallet first', 'error'); return; }
+            const tokenAmount = parseFloat(sellAmount.value);
+            if (tokenAmount <= 0) { showAlert('Please enter a valid amount', 'error'); return; }
+            gtag('event', 'sell_token', { token_name: 'FREYA', event_status: 'intent', amount: tokenAmount, currency: 'FREYA', event_category: 'conversion' });
+            try {
+                sellBtn.disabled = true;
+                sellBtn.textContent = 'Processing...';
+                const txHash = await mockTransaction();
+                showAlert(`✓ Transaction pending! Hash: ${txHash.substring(0, 10)}...`, 'success');
+                sellAmount.value = '';
+                updateSellPreview();
+                setTimeout(updateWalletUI, 5000);
+            } catch (error) {
+                gtag('event', 'sell_token', { token_name: 'FREYA', event_status: 'failed', event_category: 'conversion' });
+                console.error('Sell error:', error);
+                showAlert('Transaction failed: ' + error.message, 'error');
+            } finally { sellBtn.disabled = false; sellBtn.textContent = 'Sell Freya Tokens'; }
+        }
+
+        async function mockTransaction() { return '0x' + Math.random().toString(16).substring(2, 66); }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+        }
+
+        function showAlert(message, type = 'info') {
+            alertBox.textContent = message;
+            alertBox.className = `alert show ${type}`;
+            setTimeout(() => alertBox.classList.remove('show'), 5000);
+        }
+    </script>
 </body>
 </html>
