@@ -379,6 +379,18 @@
             filter: saturate(1.12);
         }
 
+        .game-card.indy-racer {
+            background: linear-gradient(145deg, rgba(48, 30, 18, 0.96), rgba(32, 13, 30, 0.96));
+            border: 1.5px solid rgba(255, 177, 66, 0.5);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.16), 0 0 30px rgba(239, 71, 111, 0.12);
+        }
+
+        .game-card.indy-racer:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 30px 70px rgba(255, 107, 53, 0.26), 0 0 42px rgba(239, 71, 111, 0.2);
+            filter: saturate(1.12);
+        }
+
         .game-icon {
             font-size: 40px;
             display:inline-block;
@@ -638,6 +650,21 @@
             filter: brightness(1.08);
         }
 
+        .download-btn.indy-racer-btn {
+            background: linear-gradient(110deg, #ffd166, #ff6b35 55%, #ef476f);
+            color: #20140a;
+            box-shadow: 0 10px 28px rgba(255, 107, 53, 0.28), 0 0 20px rgba(239, 71, 111, 0.18);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .download-btn.indy-racer-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 16px 38px rgba(255, 107, 53, 0.4), 0 0 28px rgba(239, 71, 111, 0.28);
+            filter: brightness(1.08);
+        }
+
         /* small rocket float */
         .rocket {
             position:absolute;
@@ -886,6 +913,21 @@
                         onclick="trackBatmanDownload(); trackExternalGameLink(this.href, 'Batman Shadow of Gotham'); trackGameDownload('Batman Shadow of Gotham');"
                     >
                         🦇 RISE FROM SHADOWS
+                    </a>
+                </div>
+
+                <!-- Indy Racer -->
+                <div class="game-card indy-racer" data-name="Indy Racer" onmouseenter="trackGameCardView('Indy Racer')">
+                    <div class="game-icon">🏁</div>
+                    <h2>Indy Racer</h2>
+                    <p>Fire up the engines and hit the track in Indy Racer!</p>
+                    <a href="https://freyarockets.github.io/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="download-btn indy-racer-btn"
+                        onclick="gtag('event','indy_racer_played',{event_category:'engagement',event_label:'Indy racer played'});trackExternalGameLink(this.href,'Indy Racer');"
+                    >
+                        🏁 Play Indy Racer ↗
                     </a>
                 </div>
 
