@@ -56,11 +56,17 @@
     .link-list { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
     .info-card { padding:22px; border:1px solid var(--line); border-radius:16px; background:#0d1a2a; }
     .info-card p { color:var(--muted); }
+    .skateboard-feature { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:18px; padding:24px; border:1px solid #63e4ef55; border-radius:18px; background:radial-gradient(ellipse at 90% 10%,#ff48b01c,transparent 45%),linear-gradient(145deg,#14263a,#0d1929); box-shadow:0 14px 36px #0003; }
+    .skateboard-feature h3 { margin:.3rem 0; font-size:1.35rem; }
+    .skateboard-feature p { margin:0; color:var(--muted); }
+    .skateboard-feature-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn.skate-play { color:#171326; border:0; background:linear-gradient(120deg,#c3ff00,#ff48b0); box-shadow:0 8px 26px #ff48b033; }
+    .btn.skate-download { color:#20140a; border:0; background:linear-gradient(120deg,#ffd28a,#ff9d59); box-shadow:0 8px 26px #ffd28a33; }
     .footer { margin-top:32px; border-top:1px solid var(--line); padding:25px 0 40px; color:var(--muted); font-size:.88rem; }
     .footer-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
     .small { font-size:.82rem; color:var(--muted); }
-    @media(max-width:780px) { .hero { grid-template-columns:1fr; min-height:0; padding:56px 0 38px; } .ship-scene { min-height:230px; } .dashboard { grid-template-columns:1fr; } .card p { min-height:0; } .grid-two { grid-template-columns:1fr; } .section-head { align-items:start; flex-direction:column; } }
-    @media(max-width:520px) { .shell { width:min(100% - 24px,1160px); } .nav { align-items:flex-start; flex-direction:column; padding:14px 0; } .navlinks { justify-content:flex-start; } .actions .btn { flex:1 1 100%; } }
+    @media(max-width:780px) { .hero { grid-template-columns:1fr; min-height:0; padding:56px 0 38px; } .ship-scene { min-height:230px; } .dashboard { grid-template-columns:1fr; } .card p { min-height:0; } .grid-two { grid-template-columns:1fr; } .section-head { align-items:start; flex-direction:column; } .skateboard-feature { align-items:flex-start; flex-direction:column; } }
+    @media(max-width:520px) { .shell { width:min(100% - 24px,1160px); } .nav { align-items:flex-start; flex-direction:column; padding:14px 0; } .navlinks { justify-content:flex-start; } .actions .btn,.skateboard-feature-actions .btn { flex:1 1 100%; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*:before,*:after { transition:none!important; } }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XR31TKHP5S"></script>
@@ -137,6 +143,13 @@
 
     <section class="shell section" id="games">
       <div class="section-head"><div><div class="eyebrow">Crew recreation</div><h2>Games &amp; downloads</h2><p class="sub">Launch a Freya game or visit its hosted page.</p></div></div>
+      <article class="skateboard-feature">
+        <div><div class="eyebrow">Featured skate game</div><h3>Skateboard Urban Rush</h3><p>Drop into the game or get Urban Rush for your Windows PC.</p></div>
+        <div class="skateboard-feature-actions">
+          <a class="btn skate-play" href="https://freyarockets.itch.io/skate-urban-rush" target="_blank" rel="noopener noreferrer" onclick="gtag('event','play_skateboard_urban_rush',{event_category:'engagement',event_label:'Skateboard Urban Rush'});trackExternalLink(this.href,'Play Skateboard Urban Rush')">🛹 Play Skateboard Urban Rush 🎮🕹️🏂 ↗</a>
+          <a class="btn skate-download" href="https://drive.google.com/file/d/1qQyY4AlUr7jC0eLsypLz_BjNLflrGVV2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" onclick="gtag('event','download_urban_rush_windows',{event_category:'engagement',event_label:'Urban Rush for Windows PC'});trackExternalLink(this.href,'Urban Rush for Windows PC')">🎮 Urban Rush for Windows PC ↗</a>
+        </div>
+      </article>
       <div class="link-list"><a class="btn primary" href="https://Freyarockets.github.io/game.html" target="_blank" rel="noopener noreferrer">Download and Play Freyagames ↗</a><a class="btn" href="https://freyarockets.itch.io/ww2-dogfights" target="_blank" rel="noopener noreferrer">WW2 Dogfights ↗</a><a class="btn" href="https://freyarockets.itch.io/f1-kart-racing" target="_blank" rel="noopener noreferrer">F1 Kart Racing ↗</a><a class="btn" href="https://freyarockets.itch.io/battle-star-galactic-warrior" target="_blank" rel="noopener noreferrer">Battlestar Galactic Warrior ↗</a><a class="btn" href="https://freyarockets.itch.io/contra-pc-game" target="_blank" rel="noopener noreferrer">Contra PC Game ↗</a><a class="btn" href="https://drive.google.com/file/d/1pz64KbHyjefmlX8LYNBj__2uYtI04ggZ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Iron 34 Game ↗</a><a class="btn accent" href="https://drive.google.com/file/d/1enezNnpFqo1JOOGRwyJnOn6bbB0LcPnL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">WW2 Ace Combat ↗</a></div>
     </section>
 
