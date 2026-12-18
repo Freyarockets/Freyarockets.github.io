@@ -20,6 +20,9 @@
     article h2 { margin-bottom: .5rem; }
     .price { color: var(--accent); font-weight: 700; }
     .address { overflow-wrap: anywhere; font-family: ui-monospace, monospace; }
+    .schedule { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .schedule th, .schedule td { border: 1px solid #e8dfd3; padding: .65rem; text-align: left; vertical-align: top; }
+    .schedule th { background: #f5eee5; }
     .info { margin-bottom: 1rem; }
     footer { padding: 1rem 0 2rem; color: var(--muted); font-size: .9rem; }
   </style>
@@ -57,6 +60,52 @@
         <p>Grind coffee fresh and use roughly 15 g coffee for every 240 ml water. Pour water just off the boil over the grounds in a filter, let it brew, then serve. Offer milk and sugar separately so customers can choose.</p>
         <p><strong>Packaging:</strong> Serve in a hot-drink-rated cup with a secure lid and sleeve. <span class="price">Example: 0.00025 ETH per cup.</span></p>
       </article>
+    </section>
+    <section class="info" aria-labelledby="gaming-cafe">
+      <h2 id="gaming-cafe">How to set up a 10-player gaming cafe</h2>
+      <p>Use this checklist to turn a room into a small, bookable gaming cafe. Ten stations means a maximum of ten simultaneous players; keep one station or spare peripherals available for troubleshooting if space and budget allow.</p>
+      <h3>1. Plan the space, budget, and permissions</h3>
+      <ul>
+        <li>Measure the room and sketch ten desks with clear aisles, accessible entry and seating, and an unobstructed exit. Leave enough space behind chairs and keep cables out of walkways.</li>
+        <li>Before buying equipment, confirm local business registration, zoning, fire and occupancy rules, accessibility obligations, tax requirements, insurance, and any food or drink permits. If serving snacks, follow the applicable food-safety and allergen rules.</li>
+        <li>Budget for ten gaming PCs or consoles, ten monitors, headsets, keyboards/controllers and mice, desks and chairs, network equipment, internet service, electrical work, cooling, licensed games, cleaning supplies, replacement parts, and payment/network fees. Include recurring subscriptions and a repair reserve.</li>
+        <li>Check each game's commercial-use and venue licensing terms; a personal game license or consumer subscription may not permit public paid play. Do not assume a title's ordinary home license covers a cafe.</li>
+      </ul>
+      <h3>2. Build and secure the ten stations</h3>
+      <ul>
+        <li>Choose a consistent PC or console specification that can run the games you intend to offer. Match monitors and peripherals where possible, label each station 1–10, and record serial numbers for inventory.</li>
+        <li>Have a qualified electrician check that circuits can safely support the equipment. Use appropriately rated power strips and surge protection, keep ventilation clear, and plan for heat, noise, and safe cable management. Avoid daisy-chaining power strips.</li>
+        <li>Use a business-grade router and managed switch with wired Ethernet to each station. Test the internet connection under load with all ten seats active; configure a separate guest network, a strong administrator password, and current router firmware.</li>
+        <li>Create restricted guest accounts or restore-on-reboot profiles, enable automatic operating-system and game updates outside customer hours, and protect administrator accounts with unique passwords and multifactor authentication. Do not let customers access payment records or other guests' files.</li>
+        <li>Set up a cleaning and fault-check routine for controllers, keyboards, mice, headsets, screens, chairs, and desks between sessions. Keep spare cables, a mouse, keyboard, controller, and headset on hand.</li>
+      </ul>
+      <h3>3. Publish bookable hours and example prices</h3>
+      <p>Post actual opening hours, age rules, game list, cancellation policy, and whether reservations are required. The sample schedule and prices below are starting examples only: adjust them for local demand, costs, and the ETH exchange rate before publishing. Prices are per player and per station, not for the entire room.</p>
+      <table class="schedule">
+        <thead><tr><th scope="col">Offer</th><th scope="col">Example price</th><th scope="col">Booking terms</th></tr></thead>
+        <tbody>
+          <tr><td>1 hour</td><td>0.0010 ETH</td><td>One player, one station, one consecutive hour.</td></tr>
+          <tr><td>2 hours</td><td>0.0018 ETH</td><td>One player, one station, two consecutive hours.</td></tr>
+          <tr><td>4-hour block</td><td>0.0035 ETH</td><td>One player, one station, four consecutive hours; book in advance if possible.</td></tr>
+        </tbody>
+      </table>
+      <p>Set a calendar or booking sheet with ten numbered seats, start/end times, customer contact or booking reference, and payment status. Leave a short changeover window between bookings. Clearly state late-arrival, overtime, no-show, cancellation, refund, and conduct rules; never double-book a station.</p>
+      <h3>4. Accept ETH safely at the listed address</h3>
+      <ol>
+        <li>Use a wallet you control, secure its recovery phrase offline, and never enter that phrase on this website or give it to a customer. A public receiving address is not a wallet password. Consider a separate business wallet and consult a qualified accountant about records and tax treatment.</li>
+        <li>Choose and clearly publish the exact network you accept (for example, Ethereum mainnet). ETH on another chain is not automatically interchangeable. Confirm that your wallet can receive on the selected network, then test with a small transfer before opening.</li>
+        <li>At booking, confirm the seat, session length, exact ETH amount, receiving address, network, and expiry time for the quote. ETH prices fluctuate: refresh the quote before payment and explain whether the customer or cafe covers network fees. Do not rely on the sample rates above as live prices.</li>
+        <li>Ask the customer to send the payment directly to the address shown in the payment section below. Check the transaction on a reputable block explorer for the selected network and verify the destination address, token/asset, amount, and successful status. A screenshot or unconfirmed transaction is not proof of payment; reserve the seat as paid only after your stated confirmation threshold is met.</li>
+        <li>Record the booking reference, quoted amount and currency, network, transaction hash, confirmation time, and refund or adjustment. Keep a daily reconciliation record. Never ask a customer to share a seed phrase or private key, and do not send funds to an address supplied by someone claiming to be support.</li>
+      </ol>
+      <p><strong>Important:</strong> This page is static information, not a payment checkout. It does not create invoices, calculate live ETH rates, detect incoming transactions, reserve seats, or issue refunds automatically. Confirm each transfer yourself; if you later add a payment processor or smart contract, obtain an independent security review and disclose its fees and terms.</p>
+      <h3>5. Open, operate, and improve</h3>
+      <ul>
+        <li>Before each day, test all ten stations, the network, audio, controllers, updates, and the booking list. Post emergency contacts, house rules, age restrictions, and how staff can be reached.</li>
+        <li>Check customers in against their booking, assign a station, explain session end times, and supervise minors according to local law and your safeguarding policy. Keep a simple incident and maintenance log.</li>
+        <li>After each session, sign guests out, clean shared equipment, check for damage, and make sure no personal accounts or payment information remain logged in. At closing, reconcile bookings and transfers, secure the wallet, and back up business records.</li>
+        <li>Review occupancy, downtime, customer feedback, costs, and ETH volatility regularly. Change hours or rates transparently and give existing bookings the terms they were quoted.</li>
+      </ul>
     </section>
     <section class="info" aria-labelledby="ordering">
       <h2 id="ordering">Packaging, ordering &amp; payment</h2>
