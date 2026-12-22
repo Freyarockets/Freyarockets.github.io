@@ -391,6 +391,17 @@
             filter: saturate(1.12);
         }
 
+        .game-card.berea-hills {
+            background: linear-gradient(145deg, rgba(20, 54, 43, 0.96), rgba(15, 27, 38, 0.96));
+            border: 1.5px solid rgba(124, 230, 170, 0.4);
+            box-shadow: 0 12px 40px rgba(67, 190, 132, 0.14), 0 0 30px rgba(255, 209, 102, 0.08);
+        }
+
+        .game-card.berea-hills:hover {
+            box-shadow: 0 30px 70px rgba(67, 190, 132, 0.24), 0 0 42px rgba(255, 209, 102, 0.14);
+            filter: saturate(1.1);
+        }
+
         .game-icon {
             font-size: 40px;
             display:inline-block;
@@ -473,6 +484,14 @@
             background-clip: text;
             font-weight: 800;
             letter-spacing: 0.03em;
+        }
+
+        .game-card.berea-hills h2 {
+            background: linear-gradient(90deg, #8ff0b2, #ffd166);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
         }
 
         .premium-tag {
@@ -662,6 +681,37 @@
         .download-btn.indy-racer-btn:hover {
             transform: translateY(-4px) scale(1.03);
             box-shadow: 0 16px 38px rgba(255, 107, 53, 0.4), 0 0 28px rgba(239, 71, 111, 0.28);
+            filter: brightness(1.08);
+        }
+
+        .download-btn.berea-hills-play-btn,
+        .download-btn.berea-hills-pc-btn {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            font-weight: 900;
+        }
+
+        .download-btn.berea-hills-play-btn {
+            background: linear-gradient(110deg, #8ff0b2, #43be84 55%, #c5f36b);
+            color: #09241a;
+            box-shadow: 0 10px 28px rgba(67, 190, 132, 0.28), 0 0 20px rgba(143, 240, 178, 0.16);
+        }
+
+        .download-btn.berea-hills-play-btn:hover {
+            box-shadow: 0 16px 38px rgba(67, 190, 132, 0.42), 0 0 28px rgba(143, 240, 178, 0.28);
+            filter: brightness(1.08);
+        }
+
+        .download-btn.berea-hills-pc-btn {
+            margin-top: 10px;
+            background: linear-gradient(110deg, #ffd166, #ff9f43 58%, #ffe29a);
+            color: #2b1b08;
+            box-shadow: 0 10px 28px rgba(255, 159, 67, 0.25), 0 0 20px rgba(255, 209, 102, 0.16);
+        }
+
+        .download-btn.berea-hills-pc-btn:hover {
+            box-shadow: 0 16px 38px rgba(255, 159, 67, 0.4), 0 0 28px rgba(255, 209, 102, 0.28);
             filter: brightness(1.08);
         }
 
@@ -951,6 +1001,29 @@
                         onclick="gtag('event','download_urban_rush_windows',{event_category:'engagement',event_label:'Urban Rush for Windows PC'}); trackExternalGameLink(this.href, 'Urban Rush for Windows PC');"
                     >
                         🎮 Urban Rush for Windows PC ↗
+                    </a>
+                </div>
+
+                <!-- Berea Hills -->
+                <div class="game-card berea-hills" data-name="Berea Hills" onmouseenter="trackGameCardView('Berea Hills')">
+                    <div class="game-icon">🌄</div>
+                    <h2>Berea Hills</h2>
+                    <p>Explore Berea Hills online or download the PC game.</p>
+                    <a href="https://freyarockets.itch.io/berea-hills"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="download-btn berea-hills-play-btn"
+                        onclick="gtag('event', 'berea_hills_play', {event_category: 'engagement', event_label: 'Berea Hills'}); trackExternalGameLink(this.href, 'Play Berea Hills');"
+                    >
+                        🌿 Play Berea Hills ↗
+                    </a>
+                    <a href="https://drive.google.com/file/d/1j5_UeZGBTGGhdb7g92d5mDV4_ZE-O5zj/view?usp=drivesdk"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="download-btn berea-hills-pc-btn"
+                        onclick="gtag('event', 'berea_hills_pc_download', {event_category: 'engagement', event_label: 'Berea Hills PC Game'}); trackExternalGameLink(this.href, 'Berea Hills PC Game');"
+                    >
+                        🖥️ Berea Hills PC Game ↗
                     </a>
                 </div>
 
