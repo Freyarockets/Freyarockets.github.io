@@ -69,20 +69,56 @@
         .stat { background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; }
         .stat-label { font-size: 12px; color: #999; margin-bottom: 5px; }
         .stat-value { font-size: 18px; font-weight: 700; color: #667eea; }
+        .market-card { margin-bottom: 24px; padding: 20px; border: 1px solid #e6e8f4; border-radius: 12px; background: #fbfbfe; }
+        .market-card h2 { color: #343a68; font-size: 20px; margin-bottom: 6px; }
+        .market-card p { color: #666; font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+        .market-card code { display: block; overflow-wrap: anywhere; color: #4b528a; font-size: 12px; }
+        .market-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+        .market-stat { min-width: 0; padding: 12px; border-radius: 8px; background: #f0f1f8; }
+        .market-stat .stat-label { color: #777; }
+        .market-stat .stat-value { overflow-wrap: anywhere; color: #343a68; font-size: 15px; }
+        .market-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .market-actions .action-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+        .market-actions .buy-btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .market-actions .sell-btn { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .market-links { display: flex; justify-content: center; gap: 16px; margin-top: 12px; font-size: 13px; }
         .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #f0f0f0; color: #999; font-size: 12px; }
         .etherscan-link { color: #667eea; text-decoration: none; font-weight: 600; }
         .etherscan-link:hover { text-decoration: underline; }
-        @media (max-width: 480px) { .container { padding: 25px; } .header h1 { font-size: 24px; } .token-stats { grid-template-columns: 1fr; } }
+        @media (max-width: 480px) { .container { padding: 25px; } .header h1 { font-size: 24px; } .token-stats, .market-stats { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
             <h1>🚀 Freya Tokens</h1>
-            <p>Buy &amp; Sell with MetaMask</p>
+            <p>Token details and trading links</p>
         </div>
 
         <div class="alert" id="alert"></div>
+
+        <section class="market-card" aria-labelledby="pandoraMarketTitle">
+            <h2 id="pandoraMarketTitle">Pandora (PandEth)</h2>
+            <p>Live Ethereum market data for the token contract below. Buy and sell actions open Uniswap so you can review the quote and confirm the transaction in your wallet.</p>
+            <code>0xB90B240157A7ecc099FF8265271382e8E7018aA9</code>
+            <div class="market-stats" aria-live="polite">
+                <div class="market-stat"><div class="stat-label">Price (USD)</div><div class="stat-value" id="pandoraPrice">Loading…</div></div>
+                <div class="market-stat"><div class="stat-label">Market cap / FDV</div><div class="stat-value" id="pandoraMarketCap">Loading…</div></div>
+                <div class="market-stat"><div class="stat-label">Liquidity (USD)</div><div class="stat-value" id="pandoraLiquidity">Loading…</div></div>
+                <div class="market-stat"><div class="stat-label">24h volume (USD)</div><div class="stat-value" id="pandoraVolume">Loading…</div></div>
+                <div class="market-stat"><div class="stat-label">24h price change</div><div class="stat-value" id="pandoraChange">Loading…</div></div>
+                <div class="market-stat"><div class="stat-label">Market data updated</div><div class="stat-value" id="pandoraUpdated">Waiting for data</div></div>
+            </div>
+            <div class="market-actions">
+                <a class="action-btn buy-btn" href="https://app.uniswap.org/#/swap?inputCurrency=ETH&amp;outputCurrency=0xB90B240157A7ecc099FF8265271382e8E7018aA9&amp;chain=mainnet" target="_blank" rel="noopener noreferrer">Buy on Uniswap ↗</a>
+                <a class="action-btn sell-btn" href="https://app.uniswap.org/#/swap?inputCurrency=0xB90B240157A7ecc099FF8265271382e8E7018aA9&amp;outputCurrency=ETH&amp;chain=mainnet" target="_blank" rel="noopener noreferrer">Sell on Uniswap ↗</a>
+            </div>
+            <div class="market-links">
+                <a href="https://etherscan.io/token/0xB90B240157A7ecc099FF8265271382e8E7018aA9" target="_blank" rel="noopener noreferrer">Etherscan ↗</a>
+                <a href="https://dexscreener.com/ethereum/0xB90B240157A7ecc099FF8265271382e8E7018aA9" target="_blank" rel="noopener noreferrer">Dexscreener ↗</a>
+            </div>
+            <p style="margin:12px 0 0">Market data is provided by Dexscreener and may be unavailable if no indexed trading pair exists. Verify the Ethereum network, contract address, and transaction details before trading.</p>
+        </section>
 
         <div class="wallet-section">
             <p>Connect your MetaMask wallet to get started</p>
@@ -179,7 +215,42 @@
 
         checkIfWalletIsConnected();
         fetchEtherscanTokenMetrics();
+        fetchPandoraMarketMetrics();
+        setInterval(fetchPandoraMarketMetrics, 60000);
         setInterval(fetchEtherscanTokenMetrics, 60000);
+
+        async function fetchPandoraMarketMetrics() {
+            const fields = ['pandoraPrice', 'pandoraMarketCap', 'pandoraLiquidity', 'pandoraVolume', 'pandoraChange'];
+            try {
+                const response = await fetch('https://api.dexscreener.com/token-pairs/v1/ethereum/0xB90B240157A7ecc099FF8265271382e8E7018aA9');
+                if (!response.ok) throw new Error(`Market data request failed (${response.status})`);
+                const pairs = await response.json();
+                if (!Array.isArray(pairs) || pairs.length === 0) throw new Error('No indexed Ethereum trading pair was found');
+                const tokenAddress = '0xb90b240157a7ecc099ff8265271382e8e7018aa9';
+                const pair = pairs
+                    .filter(item => item.chainId === 'ethereum' &&
+                        (item.baseToken?.address?.toLowerCase() === tokenAddress || item.quoteToken?.address?.toLowerCase() === tokenAddress))
+                    .sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0];
+                if (!pair) throw new Error('No indexed Ethereum trading pair was found');
+
+                const isBaseToken = pair.baseToken.address.toLowerCase() === tokenAddress;
+                const priceUsd = isBaseToken ? Number(pair.priceUsd) : Number(pair.priceUsd) / Number(pair.priceNative);
+                const usd = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
+                    ? '$' + Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
+                    : '—';
+                document.getElementById('pandoraPrice').textContent = usd(priceUsd);
+                document.getElementById('pandoraMarketCap').textContent = usd(isBaseToken ? pair.marketCap ?? pair.fdv : null);
+                document.getElementById('pandoraLiquidity').textContent = usd(pair.liquidity?.usd);
+                document.getElementById('pandoraVolume').textContent = usd(pair.volume?.h24);
+                const change = Number(pair.priceChange?.h24);
+                document.getElementById('pandoraChange').textContent = Number.isFinite(change) ? `${change > 0 ? '+' : ''}${change.toFixed(2)}%` : '—';
+                document.getElementById('pandoraUpdated').textContent = new Date().toLocaleTimeString();
+            } catch (error) {
+                console.error('Error fetching Pandora market data:', error);
+                fields.forEach(id => { document.getElementById(id).textContent = 'Unavailable'; });
+                document.getElementById('pandoraUpdated').textContent = 'No live data';
+            }
+        }
 
         async function fetchEtherscanTokenMetrics() {
             try {
